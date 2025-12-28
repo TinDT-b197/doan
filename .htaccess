@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Redirect root to public folder
+RewriteCond %{REQUEST_URI} ^/$
+RewriteRule ^(.*)$ /electro/public/ [L]
+
+# Redirect non-admin requests to public folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/electro/admin
+RewriteCond %{REQUEST_URI} !^/electro/public
+RewriteRule ^(.*)$ /electro/public/$1 [L]

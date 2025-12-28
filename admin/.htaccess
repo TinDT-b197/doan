@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# If it's a real file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Otherwise, route everything to mvc_index.php
+RewriteRule ^(.*)$ mvc_index.php?url=$1 [QSA,L]
